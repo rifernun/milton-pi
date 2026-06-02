@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBGE Insights — Painel Demográfico Brasileiro</title>
+  <meta name="description" content="Dashboard analítico interativo com dados demográficos reais do IBGE — Censo 2022. Visualize população, distribuição regional, densidade e tendências do Brasil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="nav-dot"></span>
+        <span class="nav-logo">IBGE<em>Insights</em></span>
+      </div>
+      <ul class="nav-links" role="list">
+        <li><a href="#overview">Visão Geral</a></li>
+        <li><a href="#regions">Regiões</a></li>
+        <li><a href="#states">Estados</a></li>
+        <li><a href="#insights">Insights</a></li>
+      </ul>
+      <div class="nav-badge">
+        <span id="data-status" class="status-dot loading"></span>
+        <span id="data-label">Carregando…</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="hero">
+    <div class="hero-bg">
+      <img src="hero-bg.png" alt="" aria-hidden="true" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Censo 2022 · API IBGE v3</p>
+      <h1 class="hero-title">Brasil em<br /><span class="hero-accent">Números</span></h1>
+      <p class="hero-sub">Dados demográficos reais, visualizados em tempo real a partir da API oficial do IBGE.</p>
+      <a href="#overview" class="hero-cta" id="cta-explore">Explorar dados</a>
+    </div>
+    <div class="hero-stats" id="hero-stats" aria-label="Estatísticas principais">
+      <div class="hstat" id="hstat-total">
+        <span class="hstat-value" data-target="203062512">0</span>
+        <span class="hstat-label">População total</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-value">27</span>
+        <span class="hstat-label">UFs + DF</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-value">5</span>
+        <span class="hstat-label">Grandes Regiões</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-value">2022</span>
+        <span class="hstat-label">Ano do Censo</span>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span></span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- SECTION: OVERVIEW -->
+    <section id="overview" class="section">
+      <div class="section-header">
+        <span class="section-tag">01 — Visão Geral</span>
+        <h2 class="section-title">Distribuição Regional</h2>
+        <p class="section-desc">Como os <strong>203 milhões</strong> de brasileiros estão distribuídos pelas cinco grandes regiões do país.</p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="chart-card wide" id="card-region-bar">
+          <div class="chart-card-header">
+            <h3 class="chart-title">População por Grande Região</h3>
+            <span class="chart-source">Fonte: IBGE / Censo 2022</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="regionBarChart" aria-label="Gráfico de barras: população por grande região"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card" id="card-region-donut">
+          <div class="chart-card-header">
+            <h3 class="chart-title">Participação %</h3>
+            <span class="chart-source">Censo 2022</span>
+          </div>
+          <div class="chart-wrap donut-wrap">
+            <canvas id="regionDonutChart" aria-label="Gráfico de rosca: participação percentual por região"></canvas>
+          </div>
+          <div class="legend" id="donut-legend"></div>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-row" id="region-kpis" aria-label="KPIs por região"></div>
+    </section>
+
+    <!-- SECTION: STATES -->
+    <section id="states" class="section section-dark">
+      <div class="section-header">
+        <span class="section-tag">02 — Estados</span>
+        <h2 class="section-title">Ranking por Estado</h2>
+        <p class="section-desc">Os <strong>27 estados e o DF</strong> ordenados por população residente no Censo 2022.</p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="chart-card wide" id="card-states-bar">
+          <div class="chart-card-header">
+            <h3 class="chart-title">População Residente — Todos os Estados</h3>
+            <span class="chart-source">Fonte: IBGE / Censo 2022</span>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="statesBarChart" aria-label="Gráfico de barras horizontais: população por estado"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card" id="card-top5">
+          <div class="chart-card-header">
+            <h3 class="chart-title">Top 5 · Mais Populosos</h3>
+            <span class="chart-source">Censo 2022</span>
+          </div>
+          <div class="top5-list" id="top5-list" role="list" aria-label="Top 5 estados mais populosos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: REGIONS DEEP DIVE -->
+    <section id="regions" class="section">
+      <div class="section-header">
+        <span class="section-tag">03 — Análise por Região</span>
+        <h2 class="section-title">Estados por Região</h2>
+        <p class="section-desc">Distribuição interna de população dentro de cada grande região.</p>
+      </div>
+
+      <div class="region-tabs-wrap">
+        <div class="region-tabs" role="tablist" id="region-tabs" aria-label="Selecionar região">
+          <button class="rtab active" role="tab" data-region="Norte" aria-selected="true" id="tab-norte">Norte</button>
+          <button class="rtab" role="tab" data-region="Nordeste" aria-selected="false" id="tab-nordeste">Nordeste</button>
+          <button class="rtab" role="tab" data-region="Sudeste" aria-selected="false" id="tab-sudeste">Sudeste</button>
+          <button class="rtab" role="tab" data-region="Sul" aria-selected="false" id="tab-sul">Sul</button>
+          <button class="rtab" role="tab" data-region="Centro-Oeste" aria-selected="false" id="tab-centro">Centro-Oeste</button>
+        </div>
+        <div class="region-panel">
+          <div class="chart-wrap region-chart-wrap">
+            <canvas id="regionDetailChart" aria-label="Gráfico de barras: estados da região selecionada"></canvas>
+          </div>
+          <div class="region-meta" id="region-meta"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: INSIGHTS -->
+    <section id="insights" class="section section-dark">
+      <div class="section-header">
+        <span class="section-tag">04 — Insights</span>
+        <h2 class="section-title">O que os dados revelam</h2>
+        <p class="section-desc">Análises automatizadas geradas a partir dos dados reais do Censo 2022.</p>
+      </div>
+
+      <div class="insights-grid" id="insights-grid"></div>
+
+      <div class="chart-card full-width" id="card-scatter">
+        <div class="chart-card-header">
+          <h3 class="chart-title">Distribuição de População — Todos os Estados</h3>
+          <span class="chart-source">Visualização proporcional · Censo 2022</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="bubbleChart" aria-label="Gráfico de bolhas: distribuição de população por estado"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: DATA TABLE -->
+    <section id="table-section" class="section">
+      <div class="section-header">
+        <span class="section-tag">05 — Tabela Completa</span>
+        <h2 class="section-title">Dados por Estado</h2>
+        <p class="section-desc">Tabela com todos os estados, região e população total do Censo 2022.</p>
+      </div>
+      <div class="table-controls">
+        <input type="search" id="table-search" class="table-search" placeholder="Buscar estado…" aria-label="Buscar estado na tabela" />
+        <span class="table-count" id="table-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="states-table" aria-label="Tabela de população por estado">
+          <thead>
+            <tr>
+              <th scope="col" class="sortable" data-col="rank" id="th-rank">Rank <span class="sort-icon">↕</span></th>
+              <th scope="col" class="sortable" data-col="nome" id="th-nome">Estado <span class="sort-icon">↕</span></th>
+              <th scope="col" class="sortable" data-col="regiao" id="th-regiao">Região <span class="sort-icon">↕</span></th>
+              <th scope="col" class="sortable" data-col="pop" id="th-pop">População <span class="sort-icon">↕</span></th>
+              <th scope="col" class="sortable" data-col="share" id="th-share">% do Brasil <span class="sort-icon">↕</span></th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-dot"></span>
+        <span class="nav-logo">IBGE<em>Insights</em></span>
+      </div>
+      <p class="footer-copy">Dados obtidos em tempo real via <a href="https://servicodados.ibge.gov.br/api/v3/agregados" target="_blank" rel="noopener">API IBGE SIDRA v3</a> · Censo Demográfico 2022 · Agregado 4709 · Variável 93</p>
+      <p class="footer-note">Este painel é de natureza acadêmica/analítica e não possui afiliação oficial com o IBGE.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
